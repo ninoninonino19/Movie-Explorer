@@ -1,8 +1,8 @@
 // ============================================
 // MOVIE EXPLORER - COMPLETE WORKING VERSION
 // ============================================
-const TMDB_API_KEY = '1f4cced73cccc2eae8bbd73c7d8cfe4f';
-const OMDB_API_KEY = 'a9045b70';
+const TMDB_API_KEY = 'YOU_API_HERE';
+const OMDB_API_KEY = 'YOU_API_HERE';
 
 // DOM Elements
 const movieInput = document.getElementById('movieInput');
