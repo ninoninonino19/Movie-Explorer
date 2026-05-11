@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Movie Explorer - Search and discover movies">
+    <title>Movie Explorer | Discover Movies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <h1>Movie Explorer</h1>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <p class="subtitle">Search and discover your favorite movies</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-wrapper">
+            <div class="search-box">
+                <div class="search-input-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="movieInput" 
+                        placeholder="Search for a movie... (e.g., Inception, The Matrix)"
+                        spellcheck="false"
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section (Hidden until search) -->
+        <div id="filtersSection" class="filters-section hidden">
+            <div class="filter-group">
+                <label><i class="fas fa-calendar"></i> Year</label>
+                <select id="yearFilter">
+                    <option value="all">All Years</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fas fa-star"></i> Minimum Rating</label>
+                <select id="ratingFilter">
+                    <option value="0">Any Rating</option>
+                    <option value="8">8+ ★</option>
+                    <option value="7">7+ ★</option>
+                    <option value="6">6+ ★</option>
+                    <option value="5">5+ ★</option>
+                </select>
+            </div>
+
+            <button id="clearFiltersBtn" class="clear-filters">
+                <i class="fas fa-undo-alt"></i> Clear Filters
+            </button>
+        </div>
+
+        <!-- Home Page Sections -->
+        <div id="homeSections" class="home-sections">
+            <!-- Trending Movies Section -->
+            <div class="movie-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-fire"></i> Trending Today</h3>
+                    <button id="refreshTrendingBtn" class="refresh-btn-small" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div id="trendingGrid" class="movies-grid">
+                    <!-- Trending movies load here -->
+                </div>
+            </div>
+
+            <!-- Recently Added Section -->
+            <div class="movie-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-clock"></i> New Releases</h3>
+                    <button id="refreshRecentBtn" class="refresh-btn-small" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div id="recentGrid" class="movies-grid">
+                    <!-- Recent movies load here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results Section (Hidden by default) -->
+        <div id="searchResults" class="search-results hidden">
+            <div class="search-header">
+                <h3><i class="fas fa-search"></i> Search Results</h3>
+                <button id="backToHomeBtn" class="back-home-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+            
+            <div id="resultsStats" class="results-stats hidden"></div>
+
+            <div id="errorMessage" class="error hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText"></span>
+            </div>
+
+            <div id="loadingSpinner" class="spinner hidden">
+                <div class="loader"></div>
+                <p>Searching for movies...</p>
+            </div>
+
+            <div id="moviesGrid" class="movies-grid"></div>
+
+            <div id="loadMoreContainer" class="load-more-container hidden">
+                <button id="loadMoreBtn" class="load-more-btn">Load More Movies</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Data provided by <a href="https://www.themoviedb.org/" target="_blank">TMDB</a> & <a href="http://www.omdbapi.com/" target="_blank">OMDB</a></p>
+        </footer>
+    </div>
+
+    <!-- Modal for Movie Details -->
+    <div id="movieModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <img id="modalPoster" class="modal-poster" alt="Movie poster">
+                <div class="modal-info">
+                    <h2 id="modalTitle" class="modal-title"></h2>
+                    <div id="modalDetails" class="modal-details"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
