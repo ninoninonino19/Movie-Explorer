@@ -1,22 +1,24 @@
-# Weather Dashboard
+# Movie Explorer
 
-Real-time weather dashboard with 5-day forecast and city autocomplete.
+Movie discovery dashboard showing trending movies and recent releases.
 
 ## Features
-- Search any city with autocomplete suggestions
-- Current conditions: temperature, humidity, wind speed, feels like, visibility
-- 5-day forecast with daily highs/lows
-- Dark/Light mode toggle (persists across sessions)
-- Fully responsive design
+- Real trending movies (daily updated via TMDB)
+- Recent releases (2024-2025)
+- Search any movie with pagination
+- Filter by year and IMDb rating
+- Movie details modal with plot, cast, ratings
+- Dark/Light mode toggle
 
 ## Tech Stack
 - HTML5, CSS3, JavaScript (ES6+)
-- OpenWeatherMap API (current weather + 5-day forecast + geocoding)
-- FontAwesome icons
-- LocalStorage for theme persistence
+- TMDB API (trending + recent movies)
+- OMDB API (movie details, ratings, plot)
+- Chart.js
+- LocalStorage
 
 ## How to Run Locally
 1. Clone the repository
-2. Get a free API key from [OpenWeatherMap](https://openweathermap.org/api)
-3. Replace `YOUR_API_KEY_HERE` in `script.js`
+2. Get free API keys from [TMDB](https://www.themoviedb.org/) and [OMDB](http://www.omdbapi.com/)
+3. Replace API keys in `script.js`
 4. Open `index.html` in your browser
